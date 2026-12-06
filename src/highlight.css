@@ -1,1 +1,5 @@
 @import "./highlight/light.css";
+
+@media (prefers-color-scheme: dark) {
+    @import "./highlight/dark.css";
+}

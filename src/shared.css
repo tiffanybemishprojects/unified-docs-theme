@@ -19,16 +19,39 @@
     }
 }
 
+@layer theme {
+    :root, :host {
+        color-scheme: light;
+
+        @media (prefers-color-scheme: dark) {
+            & {
+                color-scheme: dark;
+            }
+        }
+    }
+}
+
 @theme {
-    --color-page-foreground: var(--color-black);
+    --color-page-foreground: light-dark(var(--color-black), var(--color-white));
 
-    --color-page-background: var(--color-white);
+    --color-page-background: light-dark(var(--color-white), var(--color-black));
     --color-table-even: var(--color-page-background);
-    --color-table-odd: var(--color-zinc-100);
-    --color-table-border: var(--color-zinc-300);
+    --color-table-odd: light-dark(var(--color-zinc-100), var(--color-zinc-900));
+    --color-table-border: light-dark(var(--color-zinc-300), var(--color-zinc-700));
 
-    --color-foreground-disabled: var(--color-zinc-500);
-    --color-foreground-link: var(--color-blue-800)
+    --color-foreground-disabled: light-dark(var(--color-zinc-500), var(--color-zinc-400));
+    --color-foreground-link: light-dark(var(--color-blue-800), var(--color-blue-600));
+
+    --color-foreground-note: light-dark(var(--color-blue-700), var(--color-blue-500));
+    --color-foreground-tip: light-dark(var(--color-green-700), var(--color-green-500));
+    --color-foreground-important: light-dark(var(--color-purple-700), var(--color-purple-500));
+    --color-foreground-warning: light-dark(var(--color-amber-700), var(--color-amber-500));
+    --color-foreground-caution: light-dark(var(--color-red-700), var(--color-red-500));
+    --color-highlight: light-dark(var(--color-lime-300),var(--color-lime-700))
+}
+
+:root, :host {
+    @apply bg-page-background text-page-foreground;
 }
 
 @utility icon {
@@ -114,7 +137,7 @@
 
 @utility shared-highlight {
     print-color-adjust: exact;
-    @apply bg-lime-300
+    @apply bg-highlight
 }
 
 @utility shared-kbd {
@@ -164,9 +187,9 @@
         @apply icon-note inline-icon
     }
     >:first-child {
-        @apply text-blue-700
+        @apply text-foreground-note
     }
-    @apply shared-blockquote border-blue-700
+    @apply shared-blockquote border-foreground-note
 }
 
 @utility shared-blockquote-tip {
@@ -174,9 +197,9 @@
         @apply icon-tip inline-icon
     }
     >:first-child {
-        @apply text-green-700
+        @apply text-foreground-tip
     }
-    @apply shared-blockquote border-green-700
+    @apply shared-blockquote border-foreground-tip
 }
 
 @utility shared-blockquote-important {
@@ -184,9 +207,9 @@
         @apply icon-important inline-icon
     }
     >:first-child {
-        @apply text-purple-700
+        @apply text-foreground-important
     }
-    @apply shared-blockquote border-purple-700
+    @apply shared-blockquote border-foreground-important
 }
 
 @utility shared-blockquote-warning {
@@ -194,9 +217,9 @@
         @apply icon-warning inline-icon
     }
     >:first-child {
-        @apply text-amber-700
+        @apply text-foreground-warning
     }
-    @apply shared-blockquote border-amber-700
+    @apply shared-blockquote border-foreground-warning
 }
 
 @utility shared-blockquote-caution {
@@ -204,9 +227,9 @@
         @apply icon-caution inline-icon
     }
     >:first-child {
-        @apply text-red-700
+        @apply text-foreground-caution
     }
-    @apply shared-blockquote border-red-700
+    @apply shared-blockquote border-foreground-caution
 }
 
 @utility shared-table {
